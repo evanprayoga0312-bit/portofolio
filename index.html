@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Evan</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #0d1117;
+      color: #e6edf3;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background-color: rgba(13, 17, 23, 0.9);
+      border-bottom: 1px solid #30363d;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #58a6ff;
+    }
+    .menu a {
+      color: #e6edf3;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.95rem;
+    }
+    .menu a:hover {
+      color: #58a6ff;
+    }
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      max-width: 750px;
+      margin-bottom: 16px;
+    }
+    .hero h1 span {
+      color: #58a6ff;
+    }
+    .hero p {
+      color: #8b949e;
+      max-width: 550px;
+      margin-bottom: 28px;
+      font-size: 1.1rem;
+    }
+    .btn {
+      background-color: #58a6ff;
+      color: #0d1117;
+      padding: 12px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn:hover {
+      background-color: #79b8ff;
+    }
+    .container {
+      padding: 100px 8%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .section-title span {
+      color: #58a6ff;
+    }
+    .about-text {
+      text-align: center;
+      color: #8b949e;
+      max-width: 750px;
+      margin: 0 auto;
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .skill-card {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .skill-card h3 {
+      color: #58a6ff;
+      margin-bottom: 14px;
+      font-size: 1.2rem;
+    }
+    .skill-card ul {
+      list-style: none;
+      color: #e6edf3;
+    }
+    .skill-card ul li {
+      margin-bottom: 10px;
+      padding-left: 16px;
+      position: relative;
+    }
+    .skill-card ul li::before {
+      content: "▹";
+      color: #58a6ff;
+      position: absolute;
+      left: 0;
+    }
+    .project-desc {
+      color: #8b949e;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .contact-section {
+      text-align: center;
+    }
+    .contact-links {
+      margin-top: 28px;
+    }
+    footer {
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid #30363d;
+      color: #8b949e;
+      font-size: 0.9rem;
+    }
+    .project-img {
+   width: 100%;
+   height: 180px;
+   object-fit: cover;
+   border-radius: 6px;
+   margin-bottom: 14px;
+   border: 1px solid #30363d;
+ }
+ .biodata-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px 28px;
+      max-width: 820px;
+      margin: 36px auto 0;
+    }
+    .bio-item {
+      color: #e6edf3;
+      font-size: 0.98rem;
+    }
+    .bio-item span {
+      color: #58a6ff;
+      font-weight: bold;
+      margin-right: 6px;
+    }
+    .sub-title {
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #8b949e;
+      margin: 56px 0 22px;
+      text-align: center;
+    }
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .interest-card {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+    .about-img {
+      display: block;
+      width: 190px;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #58a6ff;
+      margin: 0 auto 28px;
+    }.contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid #58a6ff;
+      color: #58a6ff;
+    }
+    .btn-outline:hover {
+      background-color: #58a6ff;
+      color: #0d1117;
+    }
+
+  </style>
+  .project-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      border: 1px solid #30363d;
+    }
+</head>
+<body>
+  <nav>
+    <div class="logo">Evan.</div>
+    <div class="menu">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Hello, I'm an <span>Undergraduate Mechanical Engineering</span> Student</h1>
+    <p>Exploring the intersection of mechanical engineering, 2D CAD design, data processing, and modern AI/Python technologies to solve real-world problems.</p>
+    <a href="#projects" class="btn">View My Projects</a>
+  </section>
+
+  <!-- BAGIAN ABOUT -->
+  <!-- BAGIAN ABOUT -->
+  <section id="about" class="container">
+    <h2 class="section-title">About <span>Me</span></h2>
+    <img src="pp.jpeg" alt="Foto Profil Evan" class="about-img">
+    <p class="about-text">
+      Hello! I'm <strong>Muhammad Evan Prayoga</strong>, an Undergraduate Mechanical Engineering student interested in combining core engineering principles with modern technology. Alongside 2D CAD drafting and data processing with Excel, I actively explore Python programming, Cloud computing, and Generative AI to improve productivity and solve engineering problems efficiently.
+    </p>
+
+    <!-- BIODATA -->
+    <div class="biodata-grid">
+      <div class="bio-item"><span>&gt;</span> <strong>Name:</strong> Muhammad Evan Prayoga</div>
+      <div class="bio-item"><span>&gt;</span> <strong>University:</strong> UPN Veteran Jakarta</div>
+      <div class="bio-item"><span>&gt;</span> <strong>Degree:</strong> Undergraduate Student (Mechanical Engineer)</div>
+      <div class="bio-item"><span>&gt;</span> <strong>Birthday:</strong> 03 Desember 2007</div>
+      <div class="bio-item"><span>&gt;</span> <strong>City:</strong> Bogor, Indonesia</div>
+      <div class="bio-item"><span>&gt;</span> <strong>Email:</strong> evanprayoga0312@gmail.com</div>
+      <div class="bio-item"><span>&gt;</span> <strong>Phone:</strong> +62 878-3861-8158</div>
+      <div class="bio-item"><span>&gt;</span> <strong>Status:</strong> Open to Collaborate</div>
+    </div>
+
+    <!-- INTERESTS -->
+    <h3 class="sub-title">Interests</h3>
+    <div class="interests-grid">
+      <div class="interest-card">📐 <span>CAD &amp; Design</span></div>
+      <div class="interest-card">💻 <span>Coding &amp; Python</span></div>
+      <div class="interest-card">🤖 <span>Artificial Intelligence</span></div>
+      <div class="interest-card">📊 <span>Data &amp; Excel</span></div>
+      <div class="interest-card">⚙️ <span>Mechanical Tech</span></div>
+      <div class="interest-card">🎵 <span>Playing Music</span></div>
+    </div>
+  </section>
+
+  <!-- BAGIAN SKILLS & CERTIFICATIONS -->
+  <section id="skills" class="container">
+    <h2 class="section-title">Skills & <span>Certifications</span></h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Engineering & Data</h3>
+        <ul>
+          <li>AutoCAD 2D Drafting</li>
+          <li>Microsoft Excel</li>
+          <li>Financial Literacy (Dicoding)</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Programming & Cloud</h3>
+        <ul>
+          <li>Python Programming (Basic)</li>
+          <li>AWS Cloud & Gen AI Fundamentals</li>
+          <li>Spec-Driven Development (Kiro)</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Artificial Intelligence</h3>
+        <ul>
+          <li>Generative AI Usage</li>
+          <li>Practical AI for Productivity</li>
+          <li>Basic AI Fundamentals</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- BAGIAN PROJECTS -->
+  <section id="projects" class="container">
+    <h2 class="section-title">My <span>Projects</span></h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <img src="cad foto.jpeg" alt="Proyek AutoCAD 2D" class="project-img">
+        <h3>AutoCAD 2D Drafting</h3>
+        <p class="project-desc">Technical 2D drawings of mechanical components with standard dimensions and annotations.</p>
+      </div>
+      <div class="skill-card">
+        <img src="excel.jpeg" alt="Proyek Excel Data Analysis" class="project-img">
+        <h3>Excel Data Analysis</h3>
+        <p class="project-desc">Structured spreadsheets and formulas for organizing and analyzing engineering or financial data.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Python & AI Exploration</h3>
+        <p class="project-desc">Hands-on exercises and mini-projects from Dicoding courses covering Python, Cloud, and Generative AI.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAGIAN CONTACT -->
+  
+  </section>
+
+  <footer>
+    <p>© 2026 Muhammad Evan Prayoga. Built with HTML & CSS.</p>
+  </footer>
+</body>
+</html><!-- BAGIAN CONTACT -->
+  <section id="contact" class="container contact-section">
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+    <p class="about-text">
+      Tertarik untuk berdiskusi, berkolaborasi, atau sekadar terhubung? Jangan ragu untuk menghubungi saya melalui salah satu platform di bawah ini.
+    </p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/muhammad-evan-prayoga" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+      <a href="https://instagram.com/evnprayog" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram</a>
+      <a href="mailto:evanprayoga0312@gmail.com" class="btn btn-outline">Email</a>
+      <a href="https://wa.me/6287838618158" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp</a>
+    </div>
+  </section>
